@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Origami Gesture Timeline</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="stage-shell">
+      <section class="interaction-stage" aria-label="MediaPipe gesture controlled video timeline">
+        <div class="video-frame">
+          <video
+            id="sculptureVideo"
+            src="./assets/gesture-crumple.mp4"
+            muted
+            playsinline
+            preload="auto"
+          ></video>
+        </div>
+
+        <aside class="control-panel">
+          <div class="panel-topline">MediaPipe Hands</div>
+          <h1>Gesture Timeline</h1>
+          <p id="statusText" class="status waiting">Waiting for Gesture</p>
+          <p id="permissionText" class="permission">
+            请允许浏览器摄像头权限，然后用单手张开或聚拢控制时间轴。
+          </p>
+
+          <div class="meter-block" aria-label="Hand close progress">
+            <div class="meter-copy">
+              <span>handCloseProgress</span>
+              <strong id="progressValue">0.00</strong>
+            </div>
+            <div class="meter">
+              <span id="progressBar"></span>
+            </div>
+          </div>
+
+          <div class="meter-block" aria-label="Video current time">
+            <div class="meter-copy">
+              <span>currentTime</span>
+              <strong id="timeValue">0.00s</strong>
+            </div>
+            <div class="meter time">
+              <span id="timeBar"></span>
+            </div>
+          </div>
+
+          <canvas id="cameraCanvas" width="320" height="240"></canvas>
+        </aside>
+      </section>
+    </main>
+
+    <video id="cameraInput" class="camera-input" playsinline muted></video>
+
+    <script src="./assets/vendor/mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="./assets/vendor/mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="./assets/vendor/mediapipe/hands/hands.js"></script>
+    <script src="./app.js?v=20260622-original-speed"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "dev": "python3 -m http.server 4188 --bind 127.0.0.1"
+  },
+  "dependencies": {
+    "@mediapipe/camera_utils": "^0.3.1675466862",
+    "@mediapipe/drawing_utils": "^0.3.1675466124",
+    "@mediapipe/hands": "^0.4.1675469240"
+  },
+  "devDependencies": {}
+}
